@@ -1,0 +1,119 @@
+{
+  "project": {
+    "title": "THE BEAUTIFUL GAME.",
+    "subtitle": "A JOURNEY THROUGH FOOTBALL.",
+    "heroEyebrow": "INTERACTIVE 3D EXHIBITION",
+    "heroLead": "More than ninety minutes on grass. Football is stitched history, obsessive preparation, collective emotion, and relentless innovation. Rotate, zoom, and step inside four chapters.",
+    "author": "Christopher Reynoso Navarro",
+    "course": "MMDD 226 — Advanced Multimedia Technology",
+    "closingStatement": "THE GAME NEVER STOPS EVOLVING.",
+    "footerCredit": "THE BEAUTIFUL GAME · Created by Christopher Reynoso Navarro · MMDD 226 Advanced Multimedia Technology"
+  },
+  "chapters": {
+    "origins": {
+      "eyebrow": "CHAPTER ONE · HERITAGE & IDENTITY",
+      "title": "ORIGINS.",
+      "body": "Everything begins with a sphere. From heavy, hand-stitched leather balls shaped by rain and dust to the familiar black-and-white panels that rolled across neighborhood streets, the ball carries memory before a single whistle blows."
+    },
+    "preparation": {
+      "eyebrow": "CHAPTER TWO · CRAFT & DEDICATION",
+      "title": "PREPARATION.",
+      "body": "Long before the tunnel opens, matches are shaped by repetition, discipline, and equipment engineered for split-second decisions. Select each marker on the boot—or choose below—to inspect the creative concept behind its form."
+    },
+    "moment": {
+      "eyebrow": "CHAPTER THREE · STADIUM & EMOTION",
+      "title": "THE MOMENT.",
+      "quote": "“FLOODLIGHTS CUT THE NIGHT. NINETY MINUTES WHERE EVERY TOUCH MATTERS.”",
+      "body": "Preparation vanishes the second the whistle sounds. Under towering lights and collective noise, the real ball on the pitch becomes the center of every heartbeat—raw, scuffed, unpredictable, and alive.",
+      "note": "Real photogrammetry scan of Christopher's football staged inside a CSS stadium floodlight rig."
+    },
+    "future": {
+      "eyebrow": "CHAPTER FOUR · AMBITION & EVOLUTION",
+      "title": "THE FUTURE.",
+      "body": "Every era leaves behind a new silhouette of ambition. Sculpted in spiraling silver and gold ribbons around an elevated sphere, this futuristic trophy symbolizes where craftsmanship, technology, and collective dreams converge next."
+    }
+  },
+  "originsModels": {
+    "vintage": {
+      "id": "vintage",
+      "label": "Vintage Leather Ball",
+      "tag": "GENERATED 3D MODEL · CHAPTER 01",
+      "src": "assets/models/vintage-football.glb",
+      "alt": "Interactive 3D model of a hand-stitched vintage brown leather football",
+      "orbit": "35deg 75deg 3.05m",
+      "target": "0m 0.95m 0m",
+      "fov": "35deg",
+      "exposure": "1.28",
+      "title": "The Heritage Sphere",
+      "description": "Before synthetic aerodynamics, the game was shaped by heavy stitched leather, patina, and hand-laced seams. Warm directional light brings forward the grain and stitching that define football's earliest identity."
+    },
+    "scanned": {
+      "id": "scanned",
+      "label": "Scanned Real Ball",
+      "tag": "3D PHOTOGRAMMETRY SCAN · CHAPTER 01",
+      "src": "assets/models/scanned-football.glb",
+      "alt": "Interactive 3D photogrammetry scan of Christopher's real match football",
+      "orbit": "20deg 72deg 2.95m",
+      "target": "0m 0.88m 0m",
+      "fov": "35deg",
+      "exposure": "1.18",
+      "title": "From Room to Pitch",
+      "description": "Captured directly through 3D photogrammetry from a real football in my room, this scan bridges everyday memory with modern panel geometry—preserving real scuffs, seams, and lived-in texture."
+    }
+  },
+  "bootHotspots": [
+    {
+      "id": "materials",
+      "slot": "hotspot-materials",
+      "label": "MATERIALS",
+      "badge": "01",
+      "position": "0.345m 0.323m 0.293m",
+      "normal": "0.25 0.20 0.95",
+      "orbit": "24deg 76deg 2.15m",
+      "target": "0.20m 0.34m 0.05m",
+      "disclaimer": "Fictional Creative Concept",
+      "title": "Adaptive Composite Upper",
+      "description": "A conceptual multi-layer white synthetic shell paired with matte carbon-weave zones. Designed imaginatively to balance lightweight touch with sculpted structural ribs along the forefoot."
+    },
+    {
+      "id": "soleplate",
+      "slot": "hotspot-soleplate",
+      "label": "SOLEPLATE",
+      "badge": "02",
+      "position": "0.241m 0.109m 0.176m",
+      "normal": "-0.025 -0.612 0.790",
+      "orbit": "32deg 98deg 2.25m",
+      "target": "0.10m 0.15m 0.00m",
+      "disclaimer": "Fictional Creative Concept",
+      "title": "Split-Traction Chassis",
+      "description": "A sculpted dark-alloy soleplate concept featuring angled directional studs. Imagined to illustrate explosive acceleration, sharp lateral cuts, and stability on night-match turf."
+    },
+    {
+      "id": "innovation",
+      "slot": "hotspot-innovation",
+      "label": "INNOVATION",
+      "badge": "03",
+      "position": "-0.645m 0.349m 0.278m",
+      "normal": "0.001 -0.036 0.999",
+      "orbit": "-28deg 74deg 2.20m",
+      "target": "-0.45m 0.38m 0.00m",
+      "disclaimer": "Fictional Creative Concept",
+      "title": "Hex-Cell Energy Collar",
+      "description": "Notice the glowing teal hexagonal lattice along the heel—a fictional futuristic dampening concept envisioning reactive impact dispersion and locked-in ankle ergonomics."
+    }
+  ],
+  "feedbackQuestions": [
+    {
+      "number": "01",
+      "question": "Does the interactive 3D experience make the football story more interesting, or does it distract from the content?"
+    },
+    {
+      "number": "02",
+      "question": "Is the navigation between the four chapters clear and easy to understand?"
+    },
+    {
+      "number": "03",
+      "question": "Does the cinematic visual style feel consistent across the four chapters, and are the 3D objects visible enough?"
+    }
+  ]
+}

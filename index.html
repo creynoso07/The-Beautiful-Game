@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAUTIFUL GAME — An Interactive 3D Storytelling Exhibition</title>
+  <meta name="description"
+    content="An interactive 3D digital exhibition exploring football's origins, preparation, emotional matchday moment, and future.">
+
+  <!-- Typography: Oswald (Display), Inter (Body/UI), Roboto Condensed (Labels/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Exhibition Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- model-viewer (modelviewer.dev), hosted locally so no CDN is needed -->
+  <script type="module" src="js/vendor/model-viewer.min.js"></script>
+</head>
+
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#hero">Skip to main exhibition</a>
+
+  <!-- Top scroll progress line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Minimal fixed navigation -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand-mark" href="#hero" aria-label="The Beautiful Game Home">
+        <span class="brand-mark__dot" aria-hidden="true"></span>
+        <span>THE BEAUTIFUL GAME</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Chapter Navigation">
+        <ul class="primary-nav__list">
+          <li><a class="nav-link is-active" href="#hero" data-section="hero">HOME</a></li>
+          <li><a class="nav-link" href="#origins" data-section="origins">ORIGINS</a></li>
+          <li><a class="nav-link" href="#preparation" data-section="preparation">PREPARATION</a></li>
+          <li><a class="nav-link" href="#the-moment" data-section="the-moment">THE MOMENT</a></li>
+          <li><a class="nav-link" href="#the-future" data-section="the-future">THE FUTURE</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 01 — HERO -->
+    <section class="chapter chapter--hero" id="hero" data-chapter="hero">
+      <div class="ambient-glow ambient-glow--hero" aria-hidden="true"></div>
+
+      <div class="grid-container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">INTERACTIVE 3D EXHIBITION</p>
+          <h1 class="hero-title" id="hero-title">THE BEAUTIFUL GAME.</h1>
+          <p class="hero-subtitle" id="hero-subtitle">A JOURNEY THROUGH FOOTBALL.</p>
+          <p class="lead-text">
+            More than ninety minutes on grass. Football is stitched history, obsessive preparation,
+            collective emotion, and relentless innovation. Rotate, zoom, and step inside four chapters.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--gold" href="#origins">ENTER CHAPTER 01</a>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal">
+          <div class="viewer-frame viewer-frame--hero">
+            <model-viewer id="viewer-hero" class="exhibition-viewer" src="assets/models/football-leather.glb"
+              alt="Interactive 3D vintage leather football rotating under dramatic studio light" camera-controls
+              auto-rotate auto-rotate-delay="0" rotation-per-second="10deg" interaction-prompt="none"
+              camera-orbit="30deg 74deg 3.1m" camera-target="0m 0.95m 0m" field-of-view="34deg"
+              min-camera-orbit="auto 20deg 2.1m" max-camera-orbit="auto 150deg 5.2m" shadow-intensity="1.15"
+              shadow-softness="0.85" exposure="1.25" environment-image="neutral" loading="eager"
+              data-default-orbit="30deg 74deg 3.1m" data-default-target="0m 0.95m 0m" data-default-fov="34deg">
+              <div class="viewer-loader" slot="progress-bar">
+                <span class="viewer-loader__label">LOADING 3D OBJECT</span>
+                <div class="viewer-loader__track">
+                  <div class="viewer-loader__fill"></div>
+                </div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error" data-error-for="viewer-hero" hidden>
+              <p class="viewer-error__title">3D MODEL UNAVAILABLE</p>
+              <p class="viewer-error__text">Could not load <code>assets/models/football-leather.glb</code>. Open
+                via local server or hosted link.</p>
+            </div>
+          </div>
+
+          <div class="viewer-toolbar">
+            <span class="viewer-hint">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+            <div class="viewer-controls">
+              <button class="ctrl-btn" type="button" data-action="toggle-rotate" data-target="viewer-hero"
+                aria-pressed="true">PAUSE ROTATION</button>
+              <button class="ctrl-btn" type="button" data-action="reset-camera" data-target="viewer-hero">RESET
+                VIEW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#origins" aria-label="Scroll to Chapter 01 Origins">
+        <span class="scroll-cue__label">SCROLL TO EXPLORE</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- SECTION 02 — CHAPTER 01: ORIGINS -->
+    <section class="chapter chapter--origins" id="origins" data-chapter="origins">
+      <div class="ambient-glow ambient-glow--origins" aria-hidden="true"></div>
+
+      <div class="grid-container chapter-split">
+        <div class="chapter-editorial reveal">
+          <div class="chapter-header">
+            <span class="chapter-num">01</span>
+            <div>
+              <p class="eyebrow">CHAPTER ONE · HERITAGE &amp; IDENTITY</p>
+              <h2 class="chapter-title">ORIGINS.</h2>
+            </div>
+          </div>
+
+          <p class="body-copy">
+            Everything begins with a sphere. From heavy, hand-stitched leather balls shaped by rain and dust
+            to the familiar black-and-white panels that rolled across neighborhood streets, the ball carries
+            memory before a single whistle blows.
+          </p>
+
+          <div class="artifact-card" id="origins-info" aria-live="polite">
+            <p class="artifact-card__tag" id="origins-model-tag">3D MODEL · CHAPTER 01</p>
+            <h3 class="artifact-card__title" id="origins-model-title">The Heritage Sphere</h3>
+            <p class="artifact-card__desc" id="origins-model-desc">
+              Before synthetic aerodynamics, the game was shaped by heavy stitched leather, patina, and
+              hand-laced seams. Warm directional light brings forward the grain and stitching that define
+              football's earliest identity.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter-stage reveal">
+          <div class="viewer-frame viewer-frame--origins">
+            <model-viewer id="viewer-origins" class="exhibition-viewer" src="assets/models/football-leather.glb"
+              alt="Interactive 3D model of a hand-stitched vintage brown leather football" camera-controls auto-rotate
+              auto-rotate-delay="1200" rotation-per-second="8deg" interaction-prompt="none"
+              camera-orbit="35deg 75deg 3.05m" camera-target="0m 0.95m 0m" field-of-view="35deg"
+              min-camera-orbit="auto 20deg 2.0m" max-camera-orbit="auto 150deg 5.2m" shadow-intensity="1.25"
+              shadow-softness="0.8" exposure="1.28" environment-image="neutral" loading="lazy"
+              data-default-orbit="35deg 75deg 3.05m" data-default-target="0m 0.95m 0m" data-default-fov="35deg">
+              <div class="viewer-loader" slot="progress-bar">
+                <span class="viewer-loader__label">LOADING HERITAGE MODEL</span>
+                <div class="viewer-loader__track">
+                  <div class="viewer-loader__fill"></div>
+                </div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error" data-error-for="viewer-origins" hidden>
+              <p class="viewer-error__title">3D MODEL UNAVAILABLE</p>
+              <p class="viewer-error__text">Could not load the Origins 3D model. Verify your local server or deployment
+                path.</p>
+            </div>
+          </div>
+
+          <div class="viewer-toolbar">
+            <span class="viewer-hint">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+            <div class="viewer-controls">
+              <button class="ctrl-btn" type="button" data-action="toggle-rotate" data-target="viewer-origins"
+                aria-pressed="true">PAUSE ROTATION</button>
+              <button class="ctrl-btn" type="button" data-action="reset-camera" data-target="viewer-origins">RESET
+                VIEW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — CHAPTER 02: PREPARATION -->
+    <section class="chapter chapter--preparation" id="preparation" data-chapter="preparation">
+      <div class="ambient-glow ambient-glow--preparation" aria-hidden="true"></div>
+
+      <div class="grid-container chapter-split chapter-split--reverse">
+        <div class="chapter-stage reveal">
+          <div class="viewer-frame viewer-frame--preparation">
+            <model-viewer id="viewer-boot" class="exhibition-viewer" src="assets/models/football-boot.glb"
+              alt="Interactive 3D futuristic football boot with interactive material, soleplate, and innovation hotspots"
+              camera-controls auto-rotate auto-rotate-delay="2000" rotation-per-second="6deg" interaction-prompt="none"
+              camera-orbit="22deg 76deg 2.55m" camera-target="0m 0.38m 0m" field-of-view="34deg"
+              min-camera-orbit="auto 25deg 1.7m" max-camera-orbit="auto 135deg 4.6m" shadow-intensity="1.2"
+              shadow-softness="0.7" exposure="1.15" environment-image="neutral" loading="lazy"
+              data-default-orbit="22deg 76deg 2.55m" data-default-target="0m 0.38m 0m" data-default-fov="34deg">
+              <!-- Hotspot 1: MATERIALS -->
+              <button class="hotspot is-active" slot="hotspot-materials" type="button"
+                data-position="0.345m 0.323m 0.293m" data-normal="0.25 0.20 0.95" data-hotspot-id="materials"
+                aria-label="Inspect Materials hotspot">
+                <span class="hotspot__dot" aria-hidden="true">01</span>
+                <span class="hotspot__label">MATERIALS</span>
+              </button>
+
+              <!-- Hotspot 2: SOLEPLATE -->
+              <button class="hotspot" slot="hotspot-soleplate" type="button" data-position="0.241m 0.109m 0.176m"
+                data-normal="-0.025 -0.612 0.790" data-hotspot-id="soleplate" aria-label="Inspect Soleplate hotspot">
+                <span class="hotspot__dot" aria-hidden="true">02</span>
+                <span class="hotspot__label">SOLEPLATE</span>
+              </button>
+
+              <!-- Hotspot 3: INNOVATION -->
+              <button class="hotspot" slot="hotspot-innovation" type="button" data-position="-0.645m 0.349m 0.278m"
+                data-normal="0.001 -0.036 0.999" data-hotspot-id="innovation" aria-label="Inspect Innovation hotspot">
+                <span class="hotspot__dot" aria-hidden="true">03</span>
+                <span class="hotspot__label">INNOVATION</span>
+              </button>
+
+              <div class="viewer-loader" slot="progress-bar">
+                <span class="viewer-loader__label">LOADING BOOT PROTOTYPE</span>
+                <div class="viewer-loader__track">
+                  <div class="viewer-loader__fill"></div>
+                </div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error" data-error-for="viewer-boot" hidden>
+              <p class="viewer-error__title">3D MODEL UNAVAILABLE</p>
+              <p class="viewer-error__text">Could not load <code>assets/models/football-boot.glb</code>.</p>
+            </div>
+          </div>
+
+          <div class="viewer-toolbar">
+            <span class="viewer-hint">SELECT HOTSPOTS 01–03 ON THE BOOT</span>
+            <div class="viewer-controls">
+              <button class="ctrl-btn" type="button" data-action="toggle-rotate" data-target="viewer-boot"
+                aria-pressed="true">PAUSE ROTATION</button>
+              <button class="ctrl-btn" type="button" data-action="reset-camera" data-target="viewer-boot">RESET
+                VIEW</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-editorial reveal">
+          <div class="chapter-header">
+            <span class="chapter-num">02</span>
+            <div>
+              <p class="eyebrow">CHAPTER TWO · CRAFT &amp; DEDICATION</p>
+              <h2 class="chapter-title">PREPARATION.</h2>
+            </div>
+          </div>
+
+          <p class="body-copy">
+            Long before the tunnel opens, matches are shaped by repetition, discipline, and equipment engineered
+            for split-second decisions. Select each marker on the boot—or choose below—to inspect the creative
+            concept behind its form.
+          </p>
+
+          <!-- Synchronized hotspot selector buttons -->
+          <div class="hotspot-tabs" role="tablist" aria-label="Boot Concept Details">
+            <button class="hotspot-tab is-active" type="button" role="tab" aria-selected="true"
+              data-hotspot-id="materials">
+              <span>01</span> MATERIALS
+            </button>
+            <button class="hotspot-tab" type="button" role="tab" aria-selected="false" data-hotspot-id="soleplate">
+              <span>02</span> SOLEPLATE
+            </button>
+            <button class="hotspot-tab" type="button" role="tab" aria-selected="false" data-hotspot-id="innovation">
+              <span>03</span> INNOVATION
+            </button>
+          </div>
+
+          <div class="artifact-card artifact-card--cool" id="boot-hotspot-panel" aria-live="polite">
+            <p class="artifact-card__tag" id="hotspot-disclaimer">FICTIONAL CREATIVE CONCEPT</p>
+            <h3 class="artifact-card__title" id="hotspot-title">Adaptive Composite Upper</h3>
+            <p class="artifact-card__desc" id="hotspot-desc">
+              A conceptual multi-layer white synthetic shell paired with matte carbon-weave zones. Designed
+              imaginatively to balance lightweight touch with sculpted structural ribs along the forefoot.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — CHAPTER 03: THE MOMENT -->
+    <section class="chapter chapter--moment" id="the-moment" data-chapter="the-moment">
+      <div class="stadium-lights" aria-hidden="true">
+        <div class="stadium-beam stadium-beam--left"></div>
+        <div class="stadium-beam stadium-beam--right"></div>
+        <div class="stadium-horizon"></div>
+      </div>
+
+      <div class="grid-container moment-layout">
+        <div class="moment-header reveal">
+          <div class="chapter-header">
+            <span class="chapter-num">03</span>
+            <div>
+              <p class="eyebrow">CHAPTER THREE · STADIUM &amp; EMOTION</p>
+              <h2 class="chapter-title">THE MOMENT.</h2>
+            </div>
+          </div>
+
+          <div class="match-clock" aria-label="Match time atmosphere graphic">
+            <span class="match-clock__dot" aria-hidden="true"></span>
+            <span class="match-clock__label">MATCH TIME CONCEPT</span>
+            <span class="match-clock__digits" id="match-clock-digits">00:00</span>
+            <span class="match-clock__cap">/ 90:00</span>
+          </div>
+        </div>
+
+        <div class="moment-grid">
+          <div class="moment-statement reveal">
+            <blockquote class="editorial-quote">
+              “FLOODLIGHTS CUT THE NIGHT. NINETY MINUTES WHERE EVERY TOUCH MATTERS.”
+            </blockquote>
+            <p class="body-copy">
+              Preparation vanishes the second the whistle sounds. Under towering lights and collective noise,
+              the real ball on the pitch becomes the center of every heartbeat—raw, scuffed, unpredictable,
+              and alive.
+            </p>
+          </div>
+
+          <div class="moment-stage reveal">
+            <div class="viewer-frame viewer-frame--moment">
+              <model-viewer id="viewer-moment" class="exhibition-viewer" src="assets/models/football-leather.glb"
+                alt="Interactive 3D football illuminated by dramatic stadium floodlights" camera-controls auto-rotate
+                auto-rotate-delay="0" rotation-per-second="14deg" interaction-prompt="none"
+                camera-orbit="-22deg 70deg 2.85m" camera-target="0m 0.88m 0m" field-of-view="34deg"
+                min-camera-orbit="auto 20deg 2.0m" max-camera-orbit="auto 150deg 5.0m" shadow-intensity="1.3"
+                shadow-softness="0.7" exposure="1.22" environment-image="neutral" loading="lazy"
+                data-default-orbit="-22deg 70deg 2.85m" data-default-target="0m 0.88m 0m" data-default-fov="34deg">
+                <div class="viewer-loader" slot="progress-bar">
+                  <span class="viewer-loader__label">LOADING MATCH BALL</span>
+                  <div class="viewer-loader__track">
+                    <div class="viewer-loader__fill"></div>
+                  </div>
+                </div>
+              </model-viewer>
+
+              <div class="viewer-error" data-error-for="viewer-moment" hidden>
+                <p class="viewer-error__title">3D MODEL UNAVAILABLE</p>
+                <p class="viewer-error__text">Could not load <code>assets/models/football-leather.glb</code>.</p>
+              </div>
+            </div>
+
+            <div class="viewer-toolbar">
+              <span class="viewer-hint">ROTATE THE MATCH BALL</span>
+              <div class="viewer-controls">
+                <button class="ctrl-btn" type="button" data-action="toggle-rotate" data-target="viewer-moment"
+                  aria-pressed="true">PAUSE ROTATION</button>
+                <button class="ctrl-btn" type="button" data-action="reset-camera" data-target="viewer-moment">RESET
+                  VIEW</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — CHAPTER 04: THE FUTURE -->
+    <section class="chapter chapter--future" id="the-future" data-chapter="the-future">
+      <div class="ambient-glow ambient-glow--future" aria-hidden="true"></div>
+
+      <div class="grid-container future-layout">
+        <div class="future-editorial reveal">
+          <div class="chapter-header">
+            <span class="chapter-num">04</span>
+            <div>
+              <p class="eyebrow">CHAPTER FOUR · AMBITION &amp; EVOLUTION</p>
+              <h2 class="chapter-title">THE FUTURE.</h2>
+            </div>
+          </div>
+
+          <p class="body-copy">
+            Every era leaves behind a new silhouette of ambition. Sculpted in spiraling silver and gold ribbons
+            around an elevated sphere, this futuristic trophy symbolizes where craftsmanship, technology, and
+            collective dreams converge next.
+          </p>
+        </div>
+
+        <div class="future-stage reveal">
+          <div class="viewer-frame viewer-frame--future">
+            <model-viewer id="viewer-trophy" class="exhibition-viewer" src="assets/models/futuristic-trophy.glb"
+              alt="Interactive 3D futuristic metallic silver and gold football trophy under a dramatic spotlight"
+              camera-controls auto-rotate auto-rotate-delay="1000" rotation-per-second="9deg" interaction-prompt="none"
+              camera-orbit="18deg 76deg 3.1m" camera-target="0m 0.95m 0m" field-of-view="33deg"
+              min-camera-orbit="auto 15deg 2.0m" max-camera-orbit="auto 145deg 5.2m" shadow-intensity="1.35"
+              shadow-softness="0.65" exposure="1.28" environment-image="neutral" loading="lazy"
+              data-default-orbit="18deg 76deg 3.1m" data-default-target="0m 0.95m 0m" data-default-fov="33deg">
+              <div class="viewer-loader" slot="progress-bar">
+                <span class="viewer-loader__label">LOADING FUTURE TROPHY</span>
+                <div class="viewer-loader__track">
+                  <div class="viewer-loader__fill"></div>
+                </div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error" data-error-for="viewer-trophy" hidden>
+              <p class="viewer-error__title">3D MODEL UNAVAILABLE</p>
+              <p class="viewer-error__text">Could not load <code>assets/models/futuristic-trophy.glb</code>.</p>
+            </div>
+          </div>
+
+          <div class="viewer-toolbar">
+            <span class="viewer-hint">ORBIT TO INSPECT SILVER &amp; GOLD GEOMETRY</span>
+            <div class="viewer-controls">
+              <button class="ctrl-btn" type="button" data-action="toggle-rotate" data-target="viewer-trophy"
+                aria-pressed="true">PAUSE ROTATION</button>
+              <button class="ctrl-btn" type="button" data-action="reset-camera" data-target="viewer-trophy">RESET
+                VIEW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closing statement -->
+      <div class="grid-container closing-band reveal">
+        <p class="eyebrow">EXHIBITION FINALE</p>
+        <p class="closing-statement">THE GAME NEVER STOPS EVOLVING.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid-container site-footer__inner">
+      <p class="site-footer__credit">
+        <strong>THE BEAUTIFUL GAME</strong>· MMDD 226 Advanced Multimedia
+        Technology
+      </p>
+      <div class="site-footer__links">
+        <a href="#hero">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript modules kept clean and separate -->
+  <script src="js/model-viewer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
